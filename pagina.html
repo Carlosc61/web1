@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETUMOVIL - Transporte Inteligente Lima</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* ENCABEZADO */
+    header {
+      background: linear-gradient(90deg, #7A1FA2, #0078D4);
+      color: white;
+      padding: 12px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    header img {
+      height: 65px;
+      border-radius: 12px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #8CC63F;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 85vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(122,31,162,0.9), rgba(0,120,212,0.8));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+    }
+
+    .carousel {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      display: flex;
+      transition: transform 1s ease-in-out;
+    }
+
+    .carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      background: rgba(0,0,0,0.5);
+      padding: 40px 50px;
+      border-radius: 25px;
+      max-width: 750px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero-content img {
+      width: 120px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.6em;
+      margin-bottom: 10px;
+      color: #ffdd57;
+    }
+
+    .hero-content p {
+      font-size: 1.1em;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background-color: #8CC63F;
+      color: white;
+      padding: 12px 35px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #76b12d;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    section {
+      padding: 70px 10%;
+    }
+
+    /* SOBRE NOSOTROS */
+    .about {
+      text-align: center;
+    }
+
+    .about h2 {
+      color: #7A1FA2;
+      margin-bottom: 20px;
+      font-size: 2em;
+    }
+
+    .about p {
+      max-width: 750px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* MÉTRICAS */
+    .metrics {
+      text-align: center;
+    }
+
+    .metrics h2 {
+      color: #7A1FA2;
+      margin-bottom: 20px;
+      font-size: 2em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background: linear-gradient(90deg, #0078D4, #7A1FA2);
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    /* EXPLICACIÓN MÉTRICAS */
+    .metric-explanation {
+      margin-top: 30px;
+      background: linear-gradient(135deg, #ffffff, #f3f8ff);
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: left;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .metric-explanation h3 {
+      color: #0078D4;
+      margin-bottom: 12px;
+    }
+
+    .metric-explanation p {
+      line-height: 1.7;
+      color: #444;
+    }
+
+    /* ENCUESTA */
+    .survey {
+      background: linear-gradient(135deg, #ffffff 0%, #f3f7ff 100%);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 70px 60px;
+      margin-top: 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .survey::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(122,31,162,0.3), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .survey h2 {
+      color: #7A1FA2;
+      margin-bottom: 15px;
+      font-size: 2.3em;
+    }
+
+    .survey p {
+      color: #444;
+      font-size: 1.05em;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    form {
+      text-align: left;
+      max-width: 750px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+
+    form:hover {
+      transform: translateY(-3px);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-top: 25px;
+      color: #333;
+    }
+
+    .question label {
+      background: #f5f7fa;
+      border-radius: 12px;
+      padding: 10px 15px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .question label:hover {
+      background: #e9f1ff;
+    }
+
+    input[type="radio"] {
+      accent-color: #0078D4;
+      margin-right: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      resize: none;
+      font-family: "Poppins", sans-serif;
+    }
+
+    button {
+      display: block;
+      background: linear-gradient(90deg, #7A1FA2, #0078D4);
+      color: white;
+      padding: 14px 45px;
+      border: none;
+      border-radius: 40px;
+      font-size: 1em;
+      margin: 35px auto 0;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #8CC63F;
+      transform: translateY(-3px);
+    }
+
+    .thanks-message {
+      display: none;
+      text-align: center;
+      margin-top: 30px;
+      color: #0078D4;
+      font-size: 1.2em;
+      font-weight: bold;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    footer {
+      background: linear-gradient(90deg, #0078D4, #7A1FA2);
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; }
+      nav { margin-top: 10px; }
+      .hero-content h1 { font-size: 2em; }
+      form { padding: 25px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="logo.jpg" alt="Logo ETUMOVIL">
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#metricas">Métricas</a>
+    <a href="#encuesta">Encuesta</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="carousel" id="carousel">
+    <img src="https://modasa.com.pe/wp-content/uploads/2019/09/buses-home-urbano-titan-min.png" alt="Bus ETUMOVIL">
+    <img src="https://www.mitsuiautomotriz.com/sites/default/files/2023-02/BANNER_COTIZACION_1080x1608_HINO_FC-Bus.jpg" alt="Transporte urbano inteligente">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkjObzPWmutv2II7VzsyItVImG6D2M0VPF2A&s" alt="Conectando Lima">
+  </div>
+
+  <div class="hero-content">
+    <img src="logo.jpg" alt="Logo ETUMOVIL">
+    <h1>Transporte Inteligente Lima</h1>
+    <p>Movilidad urbana moderna, conectada y ecológica para todos.</p>
+    <a href="#metricas" class="btn">Ver Métricas</a>
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <h2>Sobre Nosotros</h2>
+  <p><strong>ETUMOVIL</strong> ofrece un nuevo enfoque en el transporte urbano limeño.
+  Integramos la tecnología con el compromiso ambiental para mejorar la experiencia del pasajero y contribuir con una Lima más ordenada y sostenible.</p>
+</section>
+
+<section class="metrics" id="metricas">
+  <h2>Métricas Clave de Rendimiento</h2>
+  <table>
+    <thead>
+      <tr><th>Semana</th><th>Alcance</th><th>Interacciones</th><th>CTR (%)</th><th>Visitas Landing</th><th>Conversiones</th><th>CPI (S/.)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>1,500</td><td>220</td><td>4.5</td><td>80</td><td>10</td><td>0.35</td></tr>
+      <tr><td>2</td><td>2,300</td><td>350</td><td>5.8</td><td>110</td><td>15</td><td>0.32</td></tr>
+      <tr><td>3</td><td>3,000</td><td>500</td><td>6.2</td><td>150</td><td>20</td><td>0.30</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Explicación añadida -->
+  <div class="metric-explanation">
+    <h3>📊 Análisis de Resultados</h3>
+    <p>
+      A lo largo de las tres semanas, las métricas muestran un crecimiento sostenido en el <strong>alcance</strong> y las <strong>interacciones</strong>, evidenciando una mejora en la visibilidad y el interés de los usuarios hacia nuestra aplicación.
+      El <strong>CTR</strong> (Click Through Rate) pasó de <strong>4.5%</strong> a <strong>6.2%</strong>, reflejando campañas más efectivas y mejor segmentadas.
+    </p>
+    <p>
+      Además, el incremento en las <strong>visitas a la landing page</strong> y las <strong>conversiones</strong> demuestra una optimización del embudo digital. Finalmente, el <strong>Costo por Instalación (CPI)</strong> se redujo progresivamente de <strong>S/ 0.35</strong> a <strong>S/ 0.30</strong>, lo cual representa una mayor eficiencia publicitaria.
+    </p>
+    <p><em>En resumen:</em> la estrategia digital de <strong>ETUMOVIL</strong> está generando resultados positivos, consolidando su presencia en línea y atrayendo a más usuarios interesados en una movilidad urbana inteligente.</p>
+  </div>
+</section>
+
+<section class="survey" id="encuesta">
+  <h2>📝 Encuesta: Tu Opinión Nos Mueve</h2>
+  <p>Queremos conocer tu experiencia con ETUMOVIL y cómo percibes nuestras estrategias digitales.</p>
+  <form id="surveyForm">
+    <label>1. ¿Has usado antes aplicaciones web o móviles similares a la nuestra?</label>
+    <div class="question">
+      <label><input type="radio" name="uso" value="si"> Sí</label>
+      <label><input type="radio" name="uso" value="no"> No</label>
+    </div>
+    <label>2. ¿Con qué frecuencia descargas o usas nuevas aplicaciones?</label>
+    <div class="question">
+      <label><input type="radio" name="frecuencia" value="diario"> Diario</label>
+      <label><input type="radio" name="frecuencia" value="semanal"> Semanal</label>
+      <label><input type="radio" name="frecuencia" value="mensual"> Mensual</label>
+      <label><input type="radio" name="frecuencia" value="casi nunca"> Casi nunca</label>
+    </div>
+    <label>3. ¿Cómo te enteraste de nuestra aplicación?</label>
+    <div class="question">
+      <label><input type="radio" name="fuente" value="fanpage"> Fan page</label>
+      <label><input type="radio" name="fuente" value="landing"> Landing page</label>
+      <label><input type="radio" name="fuente" value="redes"> Redes sociales</label>
+      <label><input type="radio" name="fuente" value="amigo"> Recomendación</label>
+      <label><input type="radio" name="fuente" value="publicidad"> Publicidad pagada</label>
+    </div>
+    <label>4. ¿Qué tan llamativa te pareció la promoción en nuestras redes?</label>
+    <div class="question">
+      <label><input type="radio" name="promocion" value="excelente"> Excelente</label>
+      <label><input type="radio" name="promocion" value="bueno"> Bueno</label>
+      <label><input type="radio" name="promocion" value="regular"> Regular</label>
+      <label><input type="radio" name="promocion" value="malo"> Malo</label>
+    </div>
+    <label>5. ¿Qué mejorarías en nuestra aplicación?</label>
+    <textarea name="sugerencia" placeholder="Escribe tus sugerencias aquí..."></textarea>
+    <button type="submit">Enviar Respuestas</button>
+  </form>
+  <div id="thanksMessage" class="thanks-message">
+    🎉 ¡Gracias por participar!<br>Tu opinión nos ayuda a mejorar cada día.
+  </div>
+</section>
+
+<footer>© 2025 ETUMOVIL - Transporte Inteligente Lima | Todos los derechos reservados.</footer>
+
+<script>
+  const carousel = document.getElementById('carousel');
+  const total = carousel.children.length;
+  let index = 0;
+  function moveCarousel() {
+    index = (index + 1) % total;
+    carousel.style.transform = `translateX(-${index * 100}%)`;
+  }
+  setInterval(moveCarousel, 5000);
+
+  // Encuesta
+  const surveyForm = document.getElementById('surveyForm');
+  const thanksMessage = document.getElementById('thanksMessage');
+  surveyForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    surveyForm.style.display = 'none';
+    thanksMessage.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
